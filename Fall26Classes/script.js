@@ -18,9 +18,9 @@ function readCountsCache() {
     const cache = JSON.parse(rawCache);
     const config = window.FALL26_CALENDAR_CONFIG;
     if (!cache || !cache.counts || !cache.syncedAt ||
-        cache.calendarId !== config.calendarId ||
-        cache.endExclusive !== config.endExclusive ||
-        Number.isNaN(Date.parse(cache.syncedAt))) {
+      cache.calendarId !== config.calendarId ||
+      cache.endExclusive !== config.endExclusive ||
+      Number.isNaN(Date.parse(cache.syncedAt))) {
       return null;
     }
 
@@ -169,7 +169,7 @@ async function syncCalendar(accessToken) {
     setStatus(savedLocally
       ? "Saved on this device · synced " + syncedTime
       : "Calendar synced " + syncedTime + " · could not save on this device",
-    savedLocally ? "success" : "error");
+      savedLocally ? "success" : "error");
     connectButton.textContent = "Sync";
   } catch (error) {
     setStatus(error.message || "Could not load Google Calendar.", "error");
